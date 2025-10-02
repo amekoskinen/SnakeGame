@@ -30,12 +30,12 @@ while game_is_on:
         snake.extend()
         scoreboard.refresh()
     if snake.snakes[0].xcor()>280 or snake.snakes[0].xcor()<-280 or snake.snakes[0].ycor() >280 or snake.snakes[0].ycor() <-280  :
-        scoreboard.game_over()
-        game_is_on = False
+        scoreboard.reset()
+        snake.reset()
     for i in range(1,len(snake.snakes)):
         if snake.snakes[0].distance(snake.snakes[i]) < 10:
-            game_is_on = False
-            scoreboard.game_over()
+            scoreboard.reset()
+            snake.reset()
 
 
 
